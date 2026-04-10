@@ -128,73 +128,81 @@ export default function BilalCoRedBlue() {
           </div>
         </div>
       </section>
-{/* 3. SERVICES SECTION (RED & BLUE THEME) */}
-      <section id="services" className="py-24 px-6 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-            <div className="max-w-xl">
-              <h3 className="text-red-600 font-bold uppercase tracking-widest text-sm mb-4">Our Expertise</h3>
-              <h4 className="text-5xl font-black text-[#001F3F] leading-tight">
-                Comprehensive Logistics <br /> Solutions Nationwide.
-              </h4>
-            </div>
-            <p className="text-slate-500 max-w-sm pb-2">
-              From the port of Karachi to the northern borders, we provide seamless movement for every type of cargo.
-            </p>
-          </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              { 
-                title: "Managed Transport", 
-                desc: "End-to-end coordination of primary and secondary transportation for complex supply chains.",
-                icon: <Truck size={30} />
-              },
-              { 
-                title: "Multimodal Freight", 
-                desc: "Expertise in Road, Rail, and Sea movements to optimize cost and delivery speed.",
-                icon: <Globe size={30} />
-              },
-              { 
-                title: "Cold Chain Logistics", 
-                desc: "Specialized refrigerated containers for temperature-sensitive food and pharmaceuticals.",
-                icon: <Shield size={30} />
-              },
-              { 
-                title: "Bulk Cargo Handling", 
-                desc: "Safe and efficient movement of raw materials and heavy industrial equipment.",
-                icon: <CheckCircle size={30} />
-              },
-              { 
-                title: "Nationwide Distribution", 
-                desc: "Strong presence in all major hubs including Karachi, Lahore, Faisalabad, and Multan.",
-                icon: <MapPin size={30} />
-              },
-              { 
-                title: "24/7 Fleet Support", 
-                desc: "Real-time updates and round-the-clock coordination for your urgent consignments.",
-                icon: <Phone size={30} />
-              }
-            ].map((service, i) => (
-              <motion.div 
-                key={i}
-                whileHover={{ y: -10 }}
-                className="group p-10 rounded-3xl bg-slate-50 border border-slate-100 hover:bg-[#001F3F] transition-all duration-300 shadow-sm hover:shadow-2xl"
-              >
-                <div className="w-16 h-16 bg-white text-red-600 rounded-2xl flex items-center justify-center mb-8 shadow-sm group-hover:bg-red-600 group-hover:text-white transition-colors">
-                  {service.icon}
-                </div>
-                <h5 className="text-xl font-black text-[#001F3F] group-hover:text-white mb-4 transition-colors uppercase">
-                  {service.title}
-                </h5>
-                <p className="text-slate-500 group-hover:text-blue-100 leading-relaxed transition-colors">
-                  {service.desc}
-                </p>
-              </motion.div>
-            ))}
+
+{/* 2. CORE SERVICES SECTION - NEW THEME & ANIMATION */}
+<section id="services" className="py-24 px-6 bg-gradient-to-b from-[#000d1a] to-[#001F3F] relative overflow-hidden">
+  {/* Background Decorative Glow */}
+  <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-red-600/10 blur-[120px] rounded-full -mr-64 -mt-64"></div>
+  
+  <div className="max-w-7xl mx-auto relative z-10">
+    <motion.div 
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      className="flex flex-col mb-20 text-center items-center"
+    >
+      <div className="h-1.5 w-24 bg-red-600 mb-6"></div>
+      <h2 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter">
+        Our Core <span className="text-red-600 italic">Services</span>
+      </h2>
+      <p className="text-slate-400 mt-4 max-w-2xl text-lg">
+        Tailored logistics solutions designed for speed, safety, and efficiency.
+      </p>
+    </motion.div>
+
+    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {[
+        { 
+          title: "Cross Docking", 
+          desc: "Streamlining your supply chain by moving products directly from incoming to outgoing trailers with zero storage delay." 
+        },
+        { 
+          title: "Logistics Projects", 
+          desc: "Specialized handling for complex industrial projects requiring meticulous planning and heavy-duty transport." 
+        },
+        { 
+          title: "Door to Door Service", 
+          desc: "Hassle-free shipping from your warehouse directly to the client's doorstep with full tracking and security." 
+        },
+        { 
+          title: "Warehousing", 
+          desc: "Smart, secure, and climate-controlled storage solutions to keep your inventory ready for rapid distribution." 
+        },
+        { 
+          title: "Forklift Service", 
+          desc: "Expert machinery and certified operators for safe, rapid loading and unloading of heavy industrial cargo." 
+        }
+      ].map((service, index) => (
+        <motion.div
+          key={index}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: index * 0.1 }}
+          whileHover={{ y: -10, scale: 1.02 }}
+          className="group relative p-8 rounded-3xl bg-white/5 border border-white/10 hover:border-red-600/50 transition-all duration-300 shadow-2xl backdrop-blur-sm"
+        >
+          {/* Subtle Numbering */}
+          <span className="absolute top-6 right-8 text-white/5 text-6xl font-black group-hover:text-red-600/10 transition-colors">
+            0{index + 1}
+          </span>
+
+          <h3 className="text-2xl font-extrabold text-white mb-4 group-hover:text-red-600 transition-colors">
+            {service.title}
+          </h3>
+          <p className="text-slate-400 group-hover:text-slate-200 transition-colors leading-relaxed">
+            {service.desc}
+          </p>
+          
+          <div className="mt-6 flex items-center gap-2 text-red-600 font-bold text-sm uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
+            Learn More <span>→</span>
           </div>
-        </div>
-      </section>
+        </motion.div>
+      ))}
+    </div>
+  </div>
+</section>
       {/* 6. CONTACT (RED FORM) */}
       <section className="py-24 px-6 max-w-4xl mx-auto">
         <div className="bg-white shadow-2xl rounded-3xl overflow-hidden border border-slate-100 grid md:grid-cols-5">
