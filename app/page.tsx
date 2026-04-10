@@ -1,0 +1,213 @@
+"use client";
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Truck, Globe, Shield, ChevronRight, Phone, Mail, MapPin, CheckCircle } from 'lucide-react';
+
+export default function BilalCoRedBlue() {
+  return (
+    <div className="min-h-screen bg-white font-sans text-slate-900 selection:bg-red-100">
+      
+      {/* 1. RED & BLUE NAVIGATION */}
+      <nav className="bg-white border-b-4 border-red-600 p-5 sticky top-0 z-50 shadow-sm">
+        <div className="max-w-7xl mx-auto flex justify-between items-center">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-2">
+           <img src="/logo.png" alt="Bilal & Co Logo" className="h-10 w-auto" />
+            <h1 className="text-2xl font-black text-[#001F3F]">BILAL & CO</h1>
+          </motion.div>
+      <div className="hidden md:flex gap-8 items-center text-xs font-bold uppercase tracking-widest text-[#001F3F]">
+  <a href="#services" className="hover:text-red-600 transition-colors">Services</a>
+  {/* Added Clients Link Below */}
+  <a href="#clients" className="hover:text-red-600 transition-colors">Clients</a>
+  <a href="#about" className="hover:text-red-600 transition-colors">Founder</a>
+  <motion.button 
+    whileHover={{ scale: 1.05, backgroundColor: '#BE123C' }}
+    className="bg-red-600 text-white px-6 py-2.5 rounded-md shadow-lg shadow-red-200"
+  >
+    Get Quote
+  </motion.button>
+</div>
+        </div>
+      </nav>
+
+      {/* 2. HERO SECTION (RED ACCENTS) */}
+      <header className="bg-[#001F3F] py-28 px-6 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-1/2 h-full bg-red-600/10 skew-x-12 transform translate-x-20"></div>
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 items-center gap-12 relative z-10">
+          <motion.div initial={{ x: -50, opacity: 0 }} animate={{ x: 0, opacity: 1 }}>
+            <span className="bg-red-600 text-white text-[10px] font-bold px-3 py-1 rounded mb-6 inline-block uppercase tracking-[0.2em]">Established 2008</span>
+            <h2 className="text-5xl md:text-7xl font-black text-white leading-tight mb-6">
+              Moving <span className="text-red-600">Pakistan</span> Forward.
+            </h2>
+            <p className="text-xl text-blue-100/70 mb-10 max-w-lg">
+              Reliable nationwide logistics and freight solutions tailored to your business needs.
+            </p>
+            <div className="flex gap-4">
+              <button className="bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-8 rounded-lg shadow-xl flex items-center gap-2 transition-all">
+                Our Services <ChevronRight size={20}/>
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      </header>
+
+      {/* 3. PARTNER TICKER (NOW WITH HEADING AND ID) */}
+      <section id="clients" className="bg-slate-50 py-16 border-y border-slate-200">
+        <div className="max-w-7xl mx-auto px-6 mb-10">
+          <div className="flex items-center gap-4">
+            <div className="h-1 w-12 bg-red-600"></div>
+            <h4 className="text-2xl font-black text-[#001F3F] uppercase tracking-tighter">
+              Our Prestigious Clients
+            </h4>
+          </div>
+          <p className="text-slate-500 mt-2 text-sm">Trusted by Pakistan's leading industrial and textile groups.</p>
+        </div>
+
+        <motion.div 
+          animate={{ x: [0, -2500] }}
+          transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+          className="flex whitespace-nowrap gap-16"
+        >
+          {[
+             "NATIONAL LOGISTICS CORP (NLC)", "INDUS DYEING & MFG", "LOUIS DREYFUS COMPANY", 
+             "NAGINA GROUP", "MOIZ TEXTILE MILLS", "SAMIRA FABRICS", "COLONY TEXTILE", 
+             "NISSAR SPINNING", "LDC", "AFAQ", "J.K SPINNING", "HELLMAN WORLDWIDE"
+          ].map((client, i) => (
+            <div key={i} className="flex items-center gap-4 bg-white px-8 py-4 rounded-xl shadow-sm border border-slate-100">
+              <div className="w-2 h-2 bg-red-600 rounded-full animate-pulse"></div>
+              <span className="text-xl font-black text-[#001F3F] opacity-90">{client}</span>
+            </div>
+          ))}
+        </motion.div>
+      </section>
+
+      {/* 4. FOUNDER'S MESSAGE (RED ACCENTS) */}
+      <section id="about" className="py-24 px-6 bg-white">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+          <div className="relative">
+            <div className="aspect-[4/5] bg-slate-100 rounded-2xl overflow-hidden border-b-8 border-red-600 shadow-2xl">
+              <img src="/founder.png" 
+    alt="Founder Bilal Rafiq Khawaja" 
+    className="w-full h-full object-cover" 
+  />
+  
+            </div>
+          </div>
+          <div>
+            <h3 className="text-red-600 font-bold uppercase tracking-widest text-sm mb-4">Founder's Vision</h3>
+            <h4 className="text-5xl font-black text-[#001F3F] mb-8">Bilal Rafiq Khawaja</h4>
+            <p className="text-2xl italic text-slate-600 leading-relaxed font-serif">
+              "At our core, we believe transportation is more than movement—it is about enhancing lives, building connections, and creating experiences that truly matter."
+            </p>
+            <div className="mt-10 h-2 w-32 bg-red-600"></div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. THE 7 R's JOURNEY (RED DOTS) */}
+      <section className="py-24 bg-slate-900 text-white">
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="text-center mb-20">
+            <h4 className="text-5xl font-black mb-4 italic">The 7 R's Standard</h4>
+            <div className="h-1 w-20 bg-red-600 mx-auto"></div>
+          </div>
+          <div className="grid md:grid-cols-7 gap-4">
+            {["Product", "Quantity", "Condition", "Place", "Time", "Customer", "Cost"].map((r, i) => (
+              <div key={i} className="group cursor-default">
+                <div className="bg-white/5 border border-white/10 p-6 rounded-xl text-center hover:bg-red-600 transition-all">
+                  <p className="text-[10px] font-bold text-red-500 group-hover:text-white mb-1 uppercase">Right</p>
+                  <p className="font-black text-sm uppercase">{r}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+{/* 3. SERVICES SECTION (RED & BLUE THEME) */}
+      <section id="services" className="py-24 px-6 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+            <div className="max-w-xl">
+              <h3 className="text-red-600 font-bold uppercase tracking-widest text-sm mb-4">Our Expertise</h3>
+              <h4 className="text-5xl font-black text-[#001F3F] leading-tight">
+                Comprehensive Logistics <br /> Solutions Nationwide.
+              </h4>
+            </div>
+            <p className="text-slate-500 max-w-sm pb-2">
+              From the port of Karachi to the northern borders, we provide seamless movement for every type of cargo.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              { 
+                title: "Managed Transport", 
+                desc: "End-to-end coordination of primary and secondary transportation for complex supply chains.",
+                icon: <Truck size={30} />
+              },
+              { 
+                title: "Multimodal Freight", 
+                desc: "Expertise in Road, Rail, and Sea movements to optimize cost and delivery speed.",
+                icon: <Globe size={30} />
+              },
+              { 
+                title: "Cold Chain Logistics", 
+                desc: "Specialized refrigerated containers for temperature-sensitive food and pharmaceuticals.",
+                icon: <Shield size={30} />
+              },
+              { 
+                title: "Bulk Cargo Handling", 
+                desc: "Safe and efficient movement of raw materials and heavy industrial equipment.",
+                icon: <CheckCircle size={30} />
+              },
+              { 
+                title: "Nationwide Distribution", 
+                desc: "Strong presence in all major hubs including Karachi, Lahore, Faisalabad, and Multan.",
+                icon: <MapPin size={30} />
+              },
+              { 
+                title: "24/7 Fleet Support", 
+                desc: "Real-time updates and round-the-clock coordination for your urgent consignments.",
+                icon: <Phone size={30} />
+              }
+            ].map((service, i) => (
+              <motion.div 
+                key={i}
+                whileHover={{ y: -10 }}
+                className="group p-10 rounded-3xl bg-slate-50 border border-slate-100 hover:bg-[#001F3F] transition-all duration-300 shadow-sm hover:shadow-2xl"
+              >
+                <div className="w-16 h-16 bg-white text-red-600 rounded-2xl flex items-center justify-center mb-8 shadow-sm group-hover:bg-red-600 group-hover:text-white transition-colors">
+                  {service.icon}
+                </div>
+                <h5 className="text-xl font-black text-[#001F3F] group-hover:text-white mb-4 transition-colors uppercase">
+                  {service.title}
+                </h5>
+                <p className="text-slate-500 group-hover:text-blue-100 leading-relaxed transition-colors">
+                  {service.desc}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+      {/* 6. CONTACT (RED FORM) */}
+      <section className="py-24 px-6 max-w-4xl mx-auto">
+        <div className="bg-white shadow-2xl rounded-3xl overflow-hidden border border-slate-100 grid md:grid-cols-5">
+           <div className="md:col-span-2 bg-red-600 p-12 text-white">
+              <h4 className="text-3xl font-bold mb-8">Get In Touch</h4>
+              <div className="space-y-6 text-sm">
+                <p className="flex items-center gap-3"><MapPin size={20}/> Karachi, Pakistan</p>
+                <p className="flex items-center gap-3"><Phone size={20}/> +92-334-3258058</p>
+                <p className="flex items-center gap-3"><Mail size={20}/> Bilalcompanykhi@gmail.com</p>
+              </div>
+           </div>
+           <form className="md:col-span-3 p-12 space-y-4">
+              <input type="text" placeholder="Full Name" className="w-full p-4 bg-slate-50 rounded-lg outline-none focus:ring-2 focus:ring-red-600" />
+              <input type="email" placeholder="Email" className="w-full p-4 bg-slate-50 rounded-lg outline-none focus:ring-2 focus:ring-red-600" />
+              <textarea placeholder="Cargo Details" className="w-full p-4 bg-slate-50 rounded-lg h-32 outline-none focus:ring-2 focus:ring-red-600"></textarea>
+              <button className="w-full bg-[#001F3F] text-white font-bold py-4 rounded-lg hover:bg-red-600 transition-all">Submit Inquiry</button>
+           </form>
+        </div>
+      </section>
+    </div>
+  );
+}
