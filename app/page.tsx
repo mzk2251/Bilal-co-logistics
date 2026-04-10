@@ -50,31 +50,37 @@ export default function BilalCoRedBlue() {
         </div>
       </header>
 
-      {/* 3. PARTNER TICKER (NOW WITH HEADING AND ID) */}
-      <section id="clients" className="bg-slate-50 py-16 border-y border-slate-200">
-        <div className="max-w-7xl mx-auto px-6 mb-10">
+      {/* 3. PARTNER LOGO TICKER (WITH IMAGES) */}
+      <section id="clients" className="bg-white py-16 border-y border-slate-100 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 mb-12">
           <div className="flex items-center gap-4">
             <div className="h-1 w-12 bg-red-600"></div>
             <h4 className="text-2xl font-black text-[#001F3F] uppercase tracking-tighter">
               Our Prestigious Clients
             </h4>
           </div>
-          <p className="text-slate-500 mt-2 text-sm">Trusted by Pakistan's leading industrial and textile groups.</p>
         </div>
 
         <motion.div 
-          animate={{ x: [0, -2500] }}
-          transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-          className="flex whitespace-nowrap gap-16"
+          animate={{ x: [0, -2000] }}
+          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+          className="flex whitespace-nowrap gap-20 items-center opacity-70 hover:opacity-100 transition-opacity"
         >
           {[
-             "NATIONAL LOGISTICS CORP (NLC)", "INDUS DYEING & MFG", "LOUIS DREYFUS COMPANY", 
-             "NAGINA GROUP", "MOIZ TEXTILE MILLS", "SAMIRA FABRICS", "COLONY TEXTILE", 
-             "NISSAR SPINNING", "LDC", "AFAQ", "J.K SPINNING", "HELLMAN WORLDWIDE"
+             { name: "NLC", img: "/logo-nlc.png" },
+             { name: "Indus Dyeing", img: "/logo-indus.png" },
+             { name: "Louis Dreyfus", img: "/logo-ldc.png" },
+             { name: "Nagina Group", img: "/logo-nagina.png" },
+             { name: "Moiz Textile", img: "/logo-moiz.png" },
+             { name: "Samira Fabrics", img: "/logo-samira.png" },
+             { name: "Hellman", img: "/logo-hellman.png" }
           ].map((client, i) => (
-            <div key={i} className="flex items-center gap-4 bg-white px-8 py-4 rounded-xl shadow-sm border border-slate-100">
-              <div className="w-2 h-2 bg-red-600 rounded-full animate-pulse"></div>
-              <span className="text-xl font-black text-[#001F3F] opacity-90">{client}</span>
+            <div key={i} className="flex items-center justify-center min-w-48">
+              <img 
+                src={client.img} 
+                alt={client.name} 
+                className="h-16 w-auto grayscale hover:grayscale-0 transition-all object-contain"
+              />
             </div>
           ))}
         </motion.div>
@@ -84,7 +90,7 @@ export default function BilalCoRedBlue() {
       <section id="about" className="py-24 px-6 bg-white">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-20 items-center">
           <div className="relative">
-            <div className="aspect-[4/5] bg-slate-100 rounded-2xl overflow-hidden border-b-8 border-red-600 shadow-2xl">
+            <div className="aspect-square bg-slate-100 rounded-2xl overflow-hidden border-b-8 border-red-600 shadow-2xl">
               <img src="/founder.png" 
     alt="Founder Bilal Rafiq Khawaja" 
     className="w-full h-full object-cover" 
